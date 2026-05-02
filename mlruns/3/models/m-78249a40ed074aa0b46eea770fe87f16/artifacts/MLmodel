@@ -1,0 +1,23 @@
+artifact_path: file:C:/Users/user/OneDrive/Desktop/fraud/mlruns/3/models/m-78249a40ed074aa0b46eea770fe87f16/artifacts
+flavors:
+  lightgbm:
+    code: null
+    data: model.pkl
+    lgb_version: 4.6.0
+    model_class: lightgbm.sklearn.LGBMClassifier
+    serialization_format: cloudpickle
+    skops_trusted_types: null
+  python_function:
+    data: model.pkl
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.lightgbm
+    python_version: 3.14.3
+mlflow_version: 3.11.1
+model_id: m-78249a40ed074aa0b46eea770fe87f16
+model_size_bytes: 560377
+model_uuid: m-78249a40ed074aa0b46eea770fe87f16
+prompts: null
+run_id: 667c9cd3f61e4fa8ada6ece8033a8355
+utc_time_created: '2026-05-02 19:29:19.050131'

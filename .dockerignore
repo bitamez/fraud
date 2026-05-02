@@ -1,0 +1,15 @@
+# Virtual environments
+venv/
+.env/
+env/
+__pycache__/
+*.pyc
+
+# IDEs
+.vscode/
+.idea/
+
+# Data (we mount this dynamically, don't bake raw data into image)
+data/
+logs/
+mlruns/

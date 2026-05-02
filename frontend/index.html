@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudShield AI - Live Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+</head>
+<body>
+    <div class="glow-bg"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i data-lucide="shield-check" class="icon-brand"></i>
+                <h2>FraudShield AI</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i data-lucide="activity"></i> Live Monitor
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="database"></i> Batch Reports
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="network"></i> Fraud Rings
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i> Engine Settings
+                </a>
+            </nav>
+
+            <div class="system-status">
+                <div class="status-indicator online"></div>
+                <span>Models Online (Ensemble)</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Live Fraud Analysis</h1>
+                    <p class="subtitle">Real-time inference and sequence detection</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="clock" id="system-clock">00:00:00</div>
+                    <button class="btn-primary" id="btn-simulate">
+                        <i data-lucide="play"></i> Simulate Transaction
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <section class="stats-grid">
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon" style="background: rgba(59, 130, 246, 0.2); color: #60a5fa;">
+                        <i data-lucide="bar-chart-2"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Scanned Today</h3>
+                        <p class="stat-value" id="stat-total">1,248</p>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon" style="background: rgba(234, 179, 8, 0.2); color: #facc15;">
+                        <i data-lucide="flag"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Flagged (Review)</h3>
+                        <p class="stat-value" id="stat-flagged">42</p>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon" style="background: rgba(239, 68, 68, 0.2); color: #f87171;">
+                        <i data-lucide="shield-alert"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Blocked (Fraud)</h3>
+                        <p class="stat-value" id="stat-blocked">18</p>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon" style="background: rgba(16, 185, 129, 0.2); color: #34d399;">
+                        <i data-lucide="percent"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Fraud Rate</h3>
+                        <p class="stat-value" id="stat-rate">4.8%</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Layout: Simulator & Live Feed -->
+            <section class="bottom-layout">
+                <!-- Manual Simulator -->
+                <div class="simulator-panel glass-panel">
+                    <div class="panel-header">
+                        <h3><i data-lucide="cpu"></i> Manual Predict</h3>
+                    </div>
+                    <div class="panel-body">
+                        <form id="predict-form" class="predict-form">
+                            <div class="form-group">
+                                <label>Amount (ETB)</label>
+                                <input type="number" id="inp-amount" value="4500" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Is New Device?</label>
+                                <select id="inp-device">
+                                    <option value="1">Yes (1)</option>
+                                    <option value="0">No (0)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Night Transaction?</label>
+                                <select id="inp-night">
+                                    <option value="1">Yes (1)</option>
+                                    <option value="0">No (0)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Velocity (1hr)</label>
+                                <input type="number" id="inp-velocity" value="5" required>
+                            </div>
+                            <button type="submit" class="btn-predict" id="btn-submit">
+                                <span>Score Transaction</span>
+                                <i data-lucide="arrow-right"></i>
+                            </button>
+                        </form>
+
+                        <!-- Prediction Result Card -->
+                        <div id="result-card" class="result-card hidden">
+                            <div class="result-header">
+                                <h4>Score Result</h4>
+                                <span class="badge" id="res-badge">CRITICAL</span>
+                            </div>
+                            <div class="result-prob">
+                                <span id="res-prob">99.8%</span> Fraud Probability
+                            </div>
+                            <ul class="result-reasons" id="res-reasons">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Stream Table -->
+                <div class="stream-panel glass-panel">
+                    <div class="panel-header">
+                        <h3><i data-lucide="list"></i> Live Stream</h3>
+                        <span class="live-ping"></span>
+                    </div>
+                    <div class="table-container">
+                        <table class="stream-table">
+                            <thead>
+                                <tr>
+                                    <th>TX ID</th>
+                                    <th>Time</th>
+                                    <th>Amount</th>
+                                    <th>Prob</th>
+                                    <th>Risk Level</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stream-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

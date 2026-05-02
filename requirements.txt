@@ -1,0 +1,17 @@
+xgboost
+lightgbm
+scikit-learn
+pandas
+numpy
+imbalanced-learn
+shap
+mlflow
+jupyter
+matplotlib
+seaborn
+fastapi
+uvicorn
+pydantic
+optuna
+networkx
+rich

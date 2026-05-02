@@ -1,0 +1,18 @@
+{
+  "f1": {
+    "threshold": 0.35431912541389465,
+    "mode": "F1"
+  },
+  "recall": {
+    "threshold": 0.005893065594136715,
+    "mode": "Recall@60%Precision"
+  },
+  "precision": {
+    "threshold": 0.9617633819580078,
+    "mode": "Precision@70%Recall"
+  },
+  "cost": {
+    "threshold": 0.35431912541389465,
+    "mode": "Min-Cost"
+  }
+}

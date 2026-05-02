@@ -1,0 +1,22 @@
+artifact_path: file:C:/Users/user/OneDrive/Desktop/fraud/mlruns/1/models/m-1c0d9feb579f445c86b1db2afe87b3a8/artifacts
+flavors:
+  python_function:
+    data: model.ubj
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.xgboost
+    python_version: 3.14.3
+  xgboost:
+    code: null
+    data: model.ubj
+    model_class: xgboost.sklearn.XGBClassifier
+    model_format: ubj
+    xgb_version: 3.2.0
+mlflow_version: 3.11.1
+model_id: m-1c0d9feb579f445c86b1db2afe87b3a8
+model_size_bytes: 96772
+model_uuid: m-1c0d9feb579f445c86b1db2afe87b3a8
+prompts: null
+run_id: 4f4e21b635f1420db1484b1962d66de0
+utc_time_created: '2026-05-02 19:02:55.291194'

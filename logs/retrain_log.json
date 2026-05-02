@@ -1,0 +1,18 @@
+[
+  {
+    "timestamp": "2026-05-02T12:18:11.184944",
+    "triggered_by": [
+      "AUC dropped by 0.0872",
+      "Recall dropped by 0.1052"
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-05-02T12:30:41.091725",
+    "triggered_by": [
+      "AUC dropped by 0.1068",
+      "Recall dropped by 0.1248"
+    ],
+    "success": true
+  }
+]

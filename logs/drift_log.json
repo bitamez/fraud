@@ -1,0 +1,57 @@
+[
+  {
+    "period": "Baseline",
+    "timestamp": "2026-05-02T12:29:53.286820",
+    "auc": 0.9998,
+    "precision": 0.9574,
+    "recall": 0.9783,
+    "f1": 0.9677,
+    "fraud_rate": 0.0511,
+    "n_samples": 1800,
+    "threshold": 0.5
+  },
+  {
+    "period": "Week 1",
+    "timestamp": "2026-05-02T12:29:53.304980",
+    "auc": 0.997,
+    "precision": 0.9546,
+    "recall": 0.9755,
+    "f1": 0.9649,
+    "fraud_rate": 0.0511,
+    "n_samples": 500,
+    "threshold": 0.5
+  },
+  {
+    "period": "Week 2",
+    "timestamp": "2026-05-02T12:29:53.305047",
+    "auc": 0.9811,
+    "precision": 0.9487,
+    "recall": 0.9556,
+    "f1": 0.953,
+    "fraud_rate": 0.0542,
+    "n_samples": 500,
+    "threshold": 0.5
+  },
+  {
+    "period": "Week 3",
+    "timestamp": "2026-05-02T12:29:53.305095",
+    "auc": 0.949,
+    "precision": 0.9316,
+    "recall": 0.9175,
+    "f1": 0.9269,
+    "fraud_rate": 0.0588,
+    "n_samples": 500,
+    "threshold": 0.5
+  },
+  {
+    "period": "Week 4",
+    "timestamp": "2026-05-02T12:29:53.305142",
+    "auc": 0.893,
+    "precision": 0.8956,
+    "recall": 0.8535,
+    "f1": 0.8789,
+    "fraud_rate": 0.0649,
+    "n_samples": 500,
+    "threshold": 0.5
+  }
+]
